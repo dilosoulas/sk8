@@ -194,10 +194,10 @@ img { display: block; max-width: none; }
 
 /* ---------- Infos cours (Figma 294:194, 430 × 961) ---------- */
 /* Les blocs ancrés en bas dans Figma (frame de 961 px) sont mesurés depuis le haut : la page peut grandir sans les déplacer */
-.infos { height: 1001px; } /* 961 + 40 px pour l'appel vers la Discussion */
+.infos { height: 1025px; } /* 961 + 64 px pour l'appel vers la Discussion */
 .infos .footer { top: calc(100% - 32px); } /* bottom 32px du frame */
-/* Appel vers la Discussion : texte, flèche et bulle = un seul lien, centré sous le dernier bloc (bas à 855) */
-.ic-cta-wrap { top: 873px; left: 0; width: 430px; display: flex; justify-content: center; }
+/* Appel vers la Discussion : texte, flèche et bulle = un seul lien, centré 42 px sous le dernier bloc (bas à 855) */
+.ic-cta-wrap { top: 897px; left: 0; width: 430px; display: flex; justify-content: center; }
 .ic-cta { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 12px; -webkit-tap-highlight-color: transparent; }
 .ic-cta-txt { font-size: 16px; text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
 .ic-cta-arrow { width: 13.8px; height: 18.3px; } /* fleche-cta.svg (flèche du contact, sans le trait) à 75 % */
