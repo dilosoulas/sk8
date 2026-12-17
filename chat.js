@@ -10,8 +10,8 @@ const PLACEHOLDER = input.placeholder
 // préférences de la page Paramètres (ON par défaut)
 let prefs = { micro: true, hp: true, galerie: true }
 try { prefs = { ...prefs, ...JSON.parse(localStorage.getItem('sk8-reglages')) } } catch {}
-const OFF_MSG = { micro: 'Micro désactivé dans les ', hp: 'Hauts parleurs coupés dans les ', galerie: 'Galerie désactivée dans les ' }
-const offSay = (k) => say(`${OFF_MSG[k]}<a href="parametres.html">paramètres</a>`, true)
+const OFF_MSG = { micro: 'Micro dÉsactivÉ dans les ', hp: 'Haut-parleurs coupÉs dans les ', galerie: 'Galerie dÉsactivÉe dans les ' }
+const offSay = (k) => say(`${OFF_MSG[k]}<a href="parametres.html">paramÈtres</a>`, true)
 micBtn.classList.toggle('is-off', !prefs.micro)
 photoBtn.classList.toggle('is-off', !prefs.galerie)
 
@@ -115,13 +115,13 @@ function addVoice(url, seconds) {
 let rec = null // { recorder, stream, chunks, start, timer }
 async function startRec() {
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-    return say('Micro indisponible ici : la page doit être ouverte en https.')
+    return say('Micro indisponible ici : la page doit Être ouverte en https.')
   }
   let stream
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true })
   } catch (err) {
-    return say(err.name === 'NotAllowedError' ? 'Accès au micro refusé. Autorise-le dans les réglages du navigateur.' : 'Impossible d’utiliser le micro.')
+    return say(err.name === 'NotAllowedError' ? 'AccÈs au micro refusÉ. Autorise-le dans les rÉglages du navigateur.' : 'Impossible d’utiliser le micro.')
   }
   const type = ['audio/webm', 'audio/mp4'].find((t) => MediaRecorder.isTypeSupported(t))
   const recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined)
