@@ -9,7 +9,7 @@ const pan = map.querySelector('.map-pan')
 const PX = 17.5, PY = 10.984
 const D = { l: -206, r: 592, t: -95, b: 407 }
 const F = { l: 4.5, r: 390.45, t: 5.28, b: 259.45 }
-const MAX_S = 1 // cadrage Figma = zoom maximum
+const MAX_S = 1 // cadrage Figma = zoom maximum (on peut y revenir en zoomant)
 const MIN_S = Math.max((F.r - F.l) / (D.r - D.l), (F.b - F.t) / (D.b - D.t)) // le dessin couvre encore tout le cadre
 const DECEL = 0.998 // vitesse conservée par ms (décélération normale d'un scroll iOS)
 
@@ -51,6 +51,10 @@ function twoFingers() {
   const [a, b] = [...pts.values()]
   return { d: Math.hypot(b.x - a.x, b.y - a.y), ...local((a.x + b.x) / 2, (a.y + b.y) / 2) }
 }
+
+// Au chargement : zoom minimum, dessin centré dans le cadre (move() garde les limites aux bords)
+s = MIN_S
+move((F.l + F.r) / 2 - PX - s * (D.l + D.r) / 2, (F.t + F.b) / 2 - PY - s * (D.t + D.b) / 2)
 
 map.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return

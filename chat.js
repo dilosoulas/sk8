@@ -49,8 +49,9 @@ function applyAvatar(el, src) {
   }
   if (img.src !== src) img.src = src
 }
-// retour sur la Discussion après un passage par Compte (bouton retour, cache de Safari) ou autre onglet : on relit la photo
-const refreshAvatars = () => { const src = profilePhoto(); thread.querySelectorAll('.msg-c.mine').forEach((el) => applyAvatar(el, src)) }
+// à l'ouverture et au retour sur la Discussion après un passage par Compte (bouton retour, cache de Safari) ou autre onglet : on relit la photo
+// ronds de droite = C = moi : ceux du fil d'origine comme les messages envoyés
+const refreshAvatars = () => { const src = profilePhoto(); thread.querySelectorAll('.msg-c').forEach((el) => applyAvatar(el, src)) }
 addEventListener('pageshow', refreshAvatars)
 addEventListener('storage', (e) => e.key === 'sk8-compte' && refreshAvatars())
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refreshAvatars())
