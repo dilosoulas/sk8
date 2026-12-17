@@ -174,25 +174,39 @@ img { display: block; max-width: none; }
 .map .tag-txt { transform: translateX(-50%) scale(var(--k)); transform-origin: 50% 13px; } /* 13px = centre de l'étiquette */
 .map .tag-txt.is-active { text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; } /* étiquette choisie */
 /* adresse du skatepark touché : texte sous le cadre de la carte (bas du cadre à 988), centré sur sa largeur */
-.home { height: 1072px; } /* +17 px : place pour l'adresse sur deux lignes, le footer n'est jamais recouvert */
+.home { height: 1084px; } /* place pour l'adresse + « → Y ALLER » : le footer n'est jamais recouvert */
 .home .footer { top: calc(100% - 32px); }
 .map-addr {
-  top: 996px; left: calc(50% + 0.5px); width: 395px; padding: 0 24px;
+  top: 987px; left: calc(50% + 0.5px); width: 395px; min-height: 44px; padding: 9px 24px; /* zone tactile ≥ 44 px, texte à la même place qu'avant */
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
   font-size: 11px; text-align: center; color: var(--ink);
   opacity: 0; transform: translate(-50%, 10px); pointer-events: none;
   transition: opacity .35s ease, transform .6s cubic-bezier(.16, 1, .3, 1); -webkit-tap-highlight-color: transparent;
 }
 .map-addr.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.map-addr.is-on.is-press { transform: translate(-50%, 1.5px) scale(0.97); transition-duration: .35s, .1s; } /* le texte s'enfonce au toucher */
+.map-addr-go, .map-addr-arrow { font-size: 10px; text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
+.map-addr-arrow { display: inline-block; }
+.map-addr.is-nudge .map-addr-arrow { animation: addr-nudge .45s ease-in-out .35s 2; } /* à chaque apparition : la flèche fait deux petits allers-retours */
+@keyframes addr-nudge { 50% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .map-addr.is-nudge .map-addr-arrow { animation: none; } }
 .map .map-stroke { pointer-events: none; } /* le trait du cadre passe au-dessus du bandeau sans bloquer l'appui */
 
 /* ---------- Infos cours (Figma 294:194, 430 × 961) ---------- */
-.infos { height: 961px; }
-.infos .footer { top: 929px; } /* bottom 32px du frame */
-/* bulle vers la Discussion : centrée entre le dernier bloc (bas à 855) et le footer (929), zone de toucher 44 × 44 ; la page n'a pas besoin de grandir */
-.ic-disc { top: 878px; left: calc(50% - 15px); width: 30px; height: 28px; display: block; -webkit-tap-highlight-color: transparent; }
-.ic-disc img { position: absolute; left: 0; top: 0; }
-.ic-disc::before { content: ""; position: absolute; left: calc(50% - 22px); top: calc(50% - 22px); width: 44px; height: 44px; }
-.ic-disc.is-tap img { animation: ic-tap 0.32s ease-out; }
+/* Les blocs ancrés en bas dans Figma (frame de 961 px) sont mesurés depuis le haut : la page peut grandir sans les déplacer */
+.infos { height: 1001px; } /* 961 + 40 px pour l'appel vers la Discussion */
+.infos .footer { top: calc(100% - 32px); } /* bottom 32px du frame */
+/* Appel vers la Discussion : texte, flèche et bulle = un seul lien, centré sous le dernier bloc (bas à 855) */
+.ic-cta-wrap { top: 873px; left: 0; width: 430px; display: flex; justify-content: center; }
+.ic-cta { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 12px; -webkit-tap-highlight-color: transparent; }
+.ic-cta-txt { font-size: 16px; text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
+.ic-cta-arrow { width: 13.8px; height: 18.3px; } /* fleche-cta.svg (flèche du contact, sans le trait) à 75 % */
+.ic-cta-picto { width: 30px; height: 28px; transform-origin: 50% 85%; }
+.ic-cta.is-tap { animation: ic-tap 0.32s ease-out; }
+/* la bulle se balance un instant toutes les 4 s, une fois à l'écran (classe posée par reservation.html) */
+.ic-cta-picto.is-swing { animation: ic-swing 4s ease-in-out 1.2s infinite; }
+@keyframes ic-swing { 0%, 78%, 100% { transform: rotate(0); } 82% { transform: rotate(-9deg); } 86% { transform: rotate(7deg); } 90% { transform: rotate(-4deg); } 94% { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .ic-cta-picto.is-swing, .ic-cta.is-tap { animation: none; } }
 .infos .tc { text-align: center; }
 .infos .u { text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
 .infos ul { list-style: none; font-size: 10px; }
@@ -200,12 +214,12 @@ img { display: block; max-width: none; }
 /* puce comme Figma : glyphe de la police, ~8.75px avant le texte, qui suit le texte centré sans le décaler */
 .infos li::before { content: "•"; display: inline-block; width: 15.5px; margin-left: -15.5px; text-align: center; }
 .infos .ic-hook { top: 148px; width: 306px; font-size: 16px; text-align: center; }
-.ic-contact { bottom: 652px; left: 40px; width: 354px; display: flex; align-items: center; justify-content: space-between; }
+.ic-contact { bottom: calc(100% - 309px); left: 40px; width: 354px; display: flex; align-items: center; justify-content: space-between; }
 .ic-contact-txt { width: 180px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
 .ic-arrow10, .ic-arrow11, .ic-arrow12 { position: relative; }
 .ic-arrow10 { width: 20px; height: 27px; flex-shrink: 0; }
-.ic-arrow11 { position: absolute; bottom: 408.52px; left: 73.9965px; width: 11.327px; height: 12.48px; }
-.ic-arrow12 { position: absolute; bottom: 271.23px; left: 47.9965px; width: 12.067px; height: 35.765px; }
+.ic-arrow11 { position: absolute; bottom: calc(100% - 552.48px); left: 73.9965px; width: 11.327px; height: 12.48px; }
+.ic-arrow12 { position: absolute; bottom: calc(100% - 689.77px); left: 47.9965px; width: 12.067px; height: 35.765px; }
 .ic-arrow10 img { position: absolute; left: -2.2px; top: -2.2px; } /* SVG à sa taille d'origine, débord Figma */
 /* flèche = lien PDF : zone de toucher 44 × 44 invisible autour, retour au toucher = la flèche descend puis remonte */
 .ic-arrow10 { display: block; -webkit-tap-highlight-color: transparent; }
@@ -217,16 +231,16 @@ img { display: block; max-width: none; }
 .ic-tarifs, .ic-l1, .ic-l3, .ic-defr, .ic-horaires { transform: translateX(-50%); white-space: nowrap; }
 .ic-tarifs { top: 344px; left: 62.5px; font-size: 12px; }
 .ic-l1 { top: 373px; left: 211px; }
-.ic-l2 { bottom: 482px; left: 85px; width: 179px; display: flex; flex-direction: column; gap: 7px; }
+.ic-l2 { bottom: calc(100% - 479px); left: 85px; width: 179px; display: flex; flex-direction: column; gap: 7px; }
 .ic-l3 { top: 500px; left: 190.5px; }
-.ic-l4 { bottom: 414px; left: 85px; width: 179px; }
+.ic-l4 { bottom: calc(100% - 547px); left: 85px; width: 179px; }
 .ic-defr { top: 557px; left: 207.5px; font-size: 10px; }
 .ic-stage-t, .ic-cours-t { left: 40px; width: 330px; font-size: 12px; }
 .ic-stage-t { top: 591px; }
-.ic-l5 { bottom: 277px; left: 55px; width: 201px; display: flex; flex-direction: column; gap: 10px; }
+.ic-l5 { bottom: calc(100% - 684px); left: 55px; width: 201px; display: flex; flex-direction: column; gap: 10px; }
 .ic-horaires { top: 694px; left: 176.5px; font-size: 10px; }
 .ic-cours-t { top: 732px; }
-.ic-l6 { bottom: 106px; left: 55px; width: 378px; height: 85px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; font-size: 10px; }
+.ic-l6 { bottom: calc(100% - 855px); left: 55px; width: 378px; height: 85px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; font-size: 10px; }
 .ic-l6 .ic-full { width: 100%; }
 .ic-l6 .ic-nowrap { white-space: nowrap; }
 .ic-l6 .ic-346 { width: 346px; }

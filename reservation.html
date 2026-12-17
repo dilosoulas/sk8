@@ -7,7 +7,7 @@
   <title>Infos cours — SK8TE OR DIE</title>
   <script>try{localStorage.getItem('sk8-theme')==='night'&&document.documentElement.classList.add('night')}catch(e){}</script>
   <link rel="stylesheet" href="vendor/lenis.css">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <!-- Frame Figma « Infos cours » (294:194), 430 × 961 -->
@@ -54,7 +54,13 @@
     <ul class="ic-346"><li>Formules « All Week » (1 cours / semaine sur 4 semaines consécutives) : 80e</li></ul>
   </div>
 
-  <a class="abs ic-disc" href="discussion.html" aria-label="Écrire dans la discussion" data-reveal><img src="ressources/svg/picto-discussion.svg" alt=""></a>
+  <div class="abs ic-cta-wrap" data-reveal>
+    <a class="ic-cta" href="discussion.html">
+      <span class="ic-cta-txt">ÉCRIS-MOI POUR RÉSERVER !</span>
+      <img class="ic-cta-arrow" src="ressources/svg/fleche-cta.svg" alt="">
+      <img class="ic-cta-picto" src="ressources/svg/picto-discussion.svg" alt="">
+    </a>
+  </div>
 
   <p class="footer">@studiopipo</p>
 
@@ -66,14 +72,17 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="motion.js?v=10"></script>
-<script src="menu.js?v=10"></script>
+<script src="motion.js?v=11"></script>
+<script src="menu.js?v=11"></script>
 <script>
-  // flèche PDF et bulle Discussion : petit coup vers le bas au toucher (classe relancée à chaque appui)
-  document.querySelectorAll('.ic-arrow10, .ic-disc').forEach((dl) => {
+  // flèche PDF et appel Discussion : petit coup vers le bas au toucher (classe relancée à chaque appui)
+  document.querySelectorAll('.ic-arrow10, .ic-cta').forEach((dl) => {
     dl.addEventListener('pointerdown', () => { dl.classList.remove('is-tap'); void dl.offsetWidth; dl.classList.add('is-tap') })
     dl.addEventListener('animationend', () => dl.classList.remove('is-tap'))
   })
+  // la bulle se balance toutes les 4 s, une fois arrivée à l'écran
+  const picto = document.querySelector('.ic-cta-picto')
+  new IntersectionObserver((entries, io) => { if (entries[0].isIntersecting) { picto.classList.add('is-swing'); io.disconnect() } }, { threshold: 0.6 }).observe(picto)
 </script>
 </body>
 </html>

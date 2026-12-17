@@ -158,8 +158,12 @@ function select(tag) {
   current = tag
   if (!tag) return addr.classList.remove('is-on')
   tag.nextElementSibling.classList.add('is-active')
-  addr.textContent = tag.dataset.addr
+  addr.querySelector('.map-addr-txt').textContent = tag.dataset.addr
+  addr.classList.remove('is-nudge'); void addr.offsetWidth; addr.classList.add('is-nudge') // la flèche « → Y ALLER » rejoue son aller-retour
   addr.href = `https://maps.apple.com/?q=${encodeURIComponent(tag.dataset.addr)}`
-  addr.setAttribute('aria-label', `${tag.dataset.addr} : ouvrir dans Plans`)
+  addr.setAttribute('aria-label', `${tag.dataset.addr} : y aller avec Plans`)
   addr.classList.add('is-on')
 }
+// au toucher, l'adresse s'enfonce légèrement
+addr.addEventListener('pointerdown', () => addr.classList.add('is-press'))
+;['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => addr.addEventListener(t, () => addr.classList.remove('is-press')))
