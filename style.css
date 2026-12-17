@@ -67,7 +67,7 @@ img { display: block; max-width: none; }
   left: 50%;
   transform: translateX(-50%);
   width: 150px;
-  font-size: 10px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -163,15 +163,16 @@ img { display: block; max-width: none; }
 .map.is-dragging { cursor: grabbing; }
 .map .map-img { position: absolute; left: -257px; top: -104px; width: 922px; height: 519px; object-fit: cover; }
 .tag {
-  position: absolute; width: 74px; height: 38px;
+  position: absolute; width: 92px; height: 38px; /* 74 px de large en 10 px ; texte en 12 px : même centre, même hauteur */
   background: var(--bg); border: 1px solid var(--ink); border-radius: 11px;
 }
 .map .tag { transform: scale(var(--k)); } /* dézoom : étiquette accrochée à son point, taille inchangée */
 .tag-txt {
   position: absolute; transform: translateX(-50%);
-  font-size: 10px; text-align: center; white-space: nowrap;
+  font-size: 12px; text-align: center; white-space: nowrap;
+  line-height: 1.15; /* deux lignes en 12 px dans l'étiquette de 38 px */
 }
-.map .tag-txt { transform: translateX(-50%) scale(var(--k)); transform-origin: 50% 13px; } /* 13px = centre de l'étiquette */
+.map .tag-txt { transform: translateX(-50%) scale(var(--k)); transform-origin: 50% 14px; } /* 14px = centre de l'étiquette */
 .map .tag-txt.is-active { text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; } /* étiquette choisie */
 /* adresse du skatepark touché : texte sous le cadre de la carte (bas du cadre à 988), centré sur sa largeur */
 .home { height: 1084px; } /* place pour l'adresse + « → Y ALLER » : le footer n'est jamais recouvert */
@@ -179,13 +180,13 @@ img { display: block; max-width: none; }
 .map-addr {
   top: 987px; left: calc(50% + 0.5px); width: 395px; min-height: 44px; padding: 9px 24px; /* zone tactile ≥ 44 px, texte à la même place qu'avant */
   display: flex; flex-direction: column; align-items: center; gap: 2px;
-  font-size: 11px; text-align: center; color: var(--ink);
+  font-size: 12px; text-align: center; color: var(--ink);
   opacity: 0; transform: translate(-50%, 10px); pointer-events: none;
   transition: opacity .35s ease, transform .6s cubic-bezier(.16, 1, .3, 1); -webkit-tap-highlight-color: transparent;
 }
 .map-addr.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .map-addr.is-on.is-press { transform: translate(-50%, 1.5px) scale(0.97); transition-duration: .35s, .1s; } /* le texte s'enfonce au toucher */
-.map-addr-go, .map-addr-arrow { font-size: 10px; text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
+.map-addr-go, .map-addr-arrow { font-size: 12px; text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
 .map-addr-arrow { display: inline-block; }
 .map-addr.is-nudge .map-addr-arrow { animation: addr-nudge .45s ease-in-out .35s 2; } /* à chaque apparition : la flèche fait deux petits allers-retours */
 @keyframes addr-nudge { 50% { transform: translateX(4px); } }
@@ -194,10 +195,10 @@ img { display: block; max-width: none; }
 
 /* ---------- Infos cours (Figma 294:194, 430 × 961) ---------- */
 /* Les blocs ancrés en bas dans Figma (frame de 961 px) sont mesurés depuis le haut : la page peut grandir sans les déplacer */
-.infos { height: 1025px; } /* 961 + 64 px pour l'appel vers la Discussion */
+.infos { height: 1056px; } /* 961 + 64 px pour l'appel vers la Discussion + 31 px des listes en 12 px */
 .infos .footer { top: calc(100% - 32px); } /* bottom 32px du frame */
-/* Appel vers la Discussion : bulle puis texte = un seul lien, centré 42 px sous le dernier bloc (bas à 855) */
-.ic-cta-wrap { top: 897px; left: 0; width: 430px; display: flex; justify-content: center; }
+/* Appel vers la Discussion : bulle puis texte = un seul lien, centré 42 px sous le dernier bloc (bas à 886 en 12 px) */
+.ic-cta-wrap { top: 928px; left: 0; width: 430px; display: flex; justify-content: center; }
 .ic-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 12px; -webkit-tap-highlight-color: transparent; }
 .ic-cta-txt { font-size: 16px; text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
 .ic-cta-picto { width: 30px; height: 28px; transform-origin: 50% 85%; }
@@ -208,7 +209,7 @@ img { display: block; max-width: none; }
 @media (prefers-reduced-motion: reduce) { .ic-cta-picto.is-swing, .ic-cta.is-tap { animation: none; } }
 .infos .tc { text-align: center; }
 .infos .u { text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
-.infos ul { list-style: none; font-size: 10px; }
+.infos ul { list-style: none; font-size: 12px; }
 .infos li { margin-inline-start: 15px; }
 /* puce comme Figma : glyphe de la police, ~8.75px avant le texte, qui suit le texte centré sans le décaler */
 .infos li::before { content: "•"; display: inline-block; width: 15.5px; margin-left: -15.5px; text-align: center; }
@@ -230,18 +231,18 @@ img { display: block; max-width: none; }
 .ic-tarifs, .ic-l1, .ic-l3, .ic-defr, .ic-horaires { transform: translateX(-50%); white-space: nowrap; }
 .ic-tarifs { top: 344px; left: 62.5px; font-size: 12px; }
 .ic-l1 { top: 373px; left: 211px; }
-.ic-l2 { bottom: calc(100% - 479px); left: 85px; width: 179px; display: flex; flex-direction: column; gap: 7px; }
+.ic-l2 { bottom: calc(100% - 479px); left: 85px; width: 179px; display: flex; flex-direction: column; gap: 3px; } /* 12 px : interligne resserré, même écart qu'avant avec la ligne au-dessus */
 .ic-l3 { top: 500px; left: 190.5px; }
 .ic-l4 { bottom: calc(100% - 547px); left: 85px; width: 179px; }
-.ic-defr { top: 557px; left: 207.5px; font-size: 10px; }
+.ic-defr { top: 557px; left: 207.5px; font-size: 12px; }
 .ic-stage-t, .ic-cours-t { left: 40px; width: 330px; font-size: 12px; }
 .ic-stage-t { top: 591px; }
 .ic-l5 { bottom: calc(100% - 684px); left: 55px; width: 201px; display: flex; flex-direction: column; gap: 10px; }
-.ic-horaires { top: 694px; left: 176.5px; font-size: 10px; }
+.ic-horaires { top: 694px; left: 176.5px; font-size: 12px; }
 .ic-cours-t { top: 732px; }
-.ic-l6 { bottom: calc(100% - 855px); left: 55px; width: 378px; height: 85px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; font-size: 10px; }
+.ic-l6 { top: 770px; left: 55px; width: 360px; /* 12 px : la liste passe à la ligne au lieu de déborder, et grandit vers le bas */ display: flex; flex-direction: column; gap: 10px; align-items: flex-start; font-size: 12px; }
 .ic-l6 .ic-full { width: 100%; }
-.ic-l6 .ic-nowrap { white-space: nowrap; }
+.ic-l6 .ic-nowrap { white-space: normal; }
 .ic-l6 .ic-346 { width: 346px; }
 /* lignes d'une seule ligne dans Figma : jamais de retour à la ligne */
 .ic-contact-txt p, .ic-l2, .ic-l4, .ic-l5, .ic-l6 .ic-full, .ic-cours-t { white-space: nowrap; }
@@ -319,7 +320,7 @@ img { display: block; max-width: none; }
 .prm-opt::before { content: ""; position: absolute; left: -9px; right: -9px; top: -12px; bottom: -12px; } /* zone de toucher ≥ 44 px de haut */
 /* rond dessiné (Ellipse 12 à 15) : 30.01 × 28.93 à x 325, 3.96 px au-dessus du texte ; glisse sur l'option choisie */
 .prm-ring { position: absolute; left: 320.5px; top: -8.45px; pointer-events: none; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
-.prm-note { margin: 8px 30px 0 45px; font-size: 10px; }
+.prm-note { margin: 8px 30px 0 45px; font-size: 12px; }
 .prm-note[hidden] { display: none; }
 
 /* ---------- Shots ---------- */
