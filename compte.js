@@ -106,6 +106,6 @@ try { saved = JSON.parse(localStorage.getItem(KEY)) } catch {}
 if (saved) {
   fill(main, saved)
   if (saved.photo) showPhoto(saved.photo)
-  ;(saved.kids || []).forEach((k) => addKid(k, false))
-}
+  ;(saved.kids || []).forEach((k) => addKid(k, false)) // ce qui a été enregistré, même 0 enfant
+} else addKid({}, false) // rien jamais enregistré : un bloc « ENFANT 1 » vide par défaut
 })()
