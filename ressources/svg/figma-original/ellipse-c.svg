@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="57" height="62" viewBox="0 0 57 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ellipse 11" filter="url(#filter0_g_0_28)">
+<mask id="stroke0_0_28" fill="white">
+<path d="M52.5 31C52.5 45.6355 41.7548 57.5 28.5 57.5C15.2452 57.5 4.5 45.6355 4.5 31C4.5 16.3645 15.2452 4.5 28.5 4.5C41.7548 4.5 52.5 16.3645 52.5 31Z"/>
+</mask>
+<ellipse cx="28.5" cy="31" rx="24" ry="26.5" stroke-width="6" stroke="black" mask="url(#stroke0_0_28)"/>
+</g>
+<defs>
+<filter id="filter0_g_0_28" x="0" y="0" width="57" height="62" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.085470087826251984 0.069930069148540497" numOctaves="3" seed="9582" />
+<feDisplacementMap in="shape" scale="9" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_28">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>

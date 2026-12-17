@@ -1,0 +1,448 @@
+@font-face {
+  font-family: "Laeva";
+  src: url("ressources/Laeva-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* Safari iOS : pas de grossissement auto des petits textes */
+/* ---------- Thèmes jour / nuit (html.night, choisi dans le pop-up, mémorisé par menu.js) ---------- */
+:root { --bg: #eee; --ink: #000; }
+html.night { --bg: #000; --ink: #fff; color-scheme: dark; }
+/* Dessins à la main (SVG, PNG noirs sur transparent, carte, logo, picto) : blancs la nuit. Jamais les photos. */
+html.night img[src$=".svg"], html.night .header .logo img, html.night .image5 img, html.night .image6 img, html.night .map-img { filter: invert(1); }
+/* fondu court seulement pendant la bascule (pas au chargement, pas sur les apparitions) */
+html.theming, html.theming * { transition: background-color .35s ease, color .35s ease, border-color .35s ease, filter .35s ease !important; }
+
+html, body { background: var(--bg); }
+
+body {
+  font-family: "Laeva", sans-serif;
+  font-weight: 400;
+  line-height: normal;
+  color: var(--ink);
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { display: block; max-width: none; }
+
+.abs { position: absolute; }
+.fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.center-x { left: 50%; transform: translateX(-50%); }
+
+/* Colonne mobile 430 × 1055 */
+.page {
+  position: relative;
+  width: 430px;
+  height: 1055px;
+  margin: 0 auto;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* ---------- Header (instance commune) ---------- */
+.header {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 382px;
+  display: flex;
+  gap: 252px;
+  align-items: center;
+  justify-content: center;
+}
+.header .logo { position: relative; width: 82px; height: 82px; flex-shrink: 0; overflow: hidden; display: block; }
+.header .logo img { position: absolute; height: 225.7%; left: -28.05%; top: -65.9%; width: 159.76%; }
+.header .picto { position: relative; width: 24px; height: 42px; flex-shrink: 0; overflow: hidden; }
+.header .picto img { position: absolute; inset: 0 0 -0.01% 0; width: 100%; height: 100%; }
+
+/* ---------- Footer ---------- */
+.footer {
+  position: absolute;
+  top: calc(50% + 495.5px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* ---------- Home ---------- */
+.home-photo {
+  left: 16px; top: 311px; width: 185px; height: 378px;
+  overflow: hidden;
+  border-radius: 56px 22px 53px 79px;
+}
+.home-photo img { position: absolute; height: 100.66%; left: -10.93%; top: -1.13%; width: 137.16%; }
+
+.intro {
+  top: 153px; width: 372px;
+  font-size: 12px; text-align: center;
+}
+
+.grid {
+  top: 304px;
+  left: calc(50% - 0.5px);
+  transform: translateX(-50%);
+  width: 405px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, fit-content(100%));
+  column-gap: 21px;
+  row-gap: 22px;
+}
+
+/* Shots of the day */
+.shots-link {
+  grid-column: 1; grid-row: 1 / span 2;
+  justify-self: stretch;
+  position: relative; display: block;
+  height: 382px; overflow: hidden; border-radius: 20px;
+}
+.shots-link .rect {
+  position: absolute; left: -0.5px; top: 4px; width: 193px; height: 382px;
+  overflow: hidden;
+  transform: scaleX(-1); /* rotate(180) + scaleY(-1) */
+}
+.shots-link .rect-label {
+  position: absolute; inset: 69.63% 65.03% 8.38% 10.62%;
+  transform: scaleX(-1);
+  font-size: 16px; text-align: right; white-space: nowrap;
+}
+
+/* Discussion preview */
+.disc-link {
+  grid-column: 2; grid-row: 1;
+  justify-self: end;
+  position: relative; display: block;
+  width: 201px; height: 180px; overflow: hidden; border-radius: 20px;
+}
+.disc-link .carre { position: absolute; left: 0.5px; top: 0; width: 186px; height: 183px; overflow: hidden; }
+.disc-link .carre-svg { position: absolute; inset: 0 -0.27% 3.83% -0.27%; }
+.disc-link .carre-svg img { width: 100%; height: 100%; }
+.mini-letter { position: absolute; font-size: 16px; white-space: nowrap; }
+.mini-ellipse img { position: absolute; inset: -16.07% -18%; width: 136%; height: 132.14%; }
+.mini-ellipse { position: absolute; }
+.mini-msg { position: absolute; font-size: 12px; width: 108px; }
+
+/* Informations séance */
+.info {
+  grid-column: 2; grid-row: 2;
+  justify-self: end;
+  position: relative;
+  width: 201px; height: 180px; overflow: hidden; border-radius: 20px;
+}
+.info .carre { position: absolute; left: -5px; top: 0; width: 193px; height: 183px; overflow: hidden; transform: rotate(180deg); }
+.info .carre-svg { position: absolute; inset: 0 3.76% 3.76% 0; }
+.info .carre-svg img { width: 100%; height: 100%; }
+.info .image5 {
+  position: absolute; left: 65.8%; right: 12.44%; top: 6px;
+  aspect-ratio: 204 / 272;
+}
+.info .image5 img { width: 100%; height: 100%; object-fit: cover; transform: rotate(180deg); }
+.info p {
+  position: absolute; left: calc(50% - 6.5px); top: calc(50% - 11px);
+  transform: translateX(-50%);
+  width: 150px; font-size: 16px; text-align: center;
+}
+
+/* Carte */
+.map {
+  top: 721px; left: calc(50% + 0.5px); transform: translateX(-50%);
+  width: 395px; height: 267px; overflow: hidden; border-radius: 20px;
+}
+.map .rect2 { position: absolute; left: -0.5px; top: 0; width: 396px; height: 265px; overflow: hidden; }
+.map .map-clip { position: absolute; inset: 0; clip-path: url(#clip-map); } /* forme intérieure du cadre */
+.map .map-pan { position: absolute; left: 17.5px; top: 10.984px; transform-origin: 0 0; --k: 1; } /* will-change seulement pendant le glisser (map.js) */ /* = ancien cadrage Figma (286:193) */
+.map .map-img { -webkit-user-drag: none; user-select: none; }
+.map { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.map.is-dragging { cursor: grabbing; }
+.map .map-img { position: absolute; left: -257px; top: -104px; width: 922px; height: 519px; object-fit: cover; }
+.tag {
+  position: absolute; width: 74px; height: 38px;
+  background: var(--bg); border: 1px solid var(--ink); border-radius: 11px;
+}
+.map .tag { transform: scale(var(--k)); } /* dézoom : étiquette accrochée à son point, taille inchangée */
+.tag-txt {
+  position: absolute; transform: translateX(-50%);
+  font-size: 10px; text-align: center; white-space: nowrap;
+}
+.map .tag-txt { transform: translateX(-50%) scale(var(--k)); transform-origin: 50% 13px; } /* 13px = centre de l'étiquette */
+.map .tag-txt.is-active { text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; } /* étiquette choisie */
+/* adresse du skatepark touché : texte sous le cadre de la carte (bas du cadre à 988), centré sur sa largeur */
+.home { height: 1072px; } /* +17 px : place pour l'adresse sur deux lignes, le footer n'est jamais recouvert */
+.home .footer { top: calc(100% - 32px); }
+.map-addr {
+  top: 996px; left: calc(50% + 0.5px); width: 395px; padding: 0 24px;
+  font-size: 11px; text-align: center; color: var(--ink);
+  opacity: 0; transform: translate(-50%, 10px); pointer-events: none;
+  transition: opacity .35s ease, transform .6s cubic-bezier(.16, 1, .3, 1); -webkit-tap-highlight-color: transparent;
+}
+.map-addr.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.map .map-stroke { pointer-events: none; } /* le trait du cadre passe au-dessus du bandeau sans bloquer l'appui */
+
+/* ---------- Infos cours (Figma 294:194, 430 × 961) ---------- */
+.infos { height: 961px; }
+.infos .footer { top: 929px; } /* bottom 32px du frame */
+.infos .tc { text-align: center; }
+.infos .u { text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
+.infos ul { list-style: none; font-size: 10px; }
+.infos li { margin-inline-start: 15px; }
+/* puce comme Figma : glyphe de la police, ~8.75px avant le texte, qui suit le texte centré sans le décaler */
+.infos li::before { content: "•"; display: inline-block; width: 15.5px; margin-left: -15.5px; text-align: center; }
+.infos .ic-hook { top: 148px; width: 306px; font-size: 16px; text-align: center; }
+.ic-contact { bottom: 652px; left: 40px; width: 354px; display: flex; align-items: center; justify-content: space-between; }
+.ic-contact-txt { width: 180px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.ic-arrow10, .ic-arrow11, .ic-arrow12 { position: relative; }
+.ic-arrow10 { width: 20px; height: 27px; flex-shrink: 0; }
+.ic-arrow11 { position: absolute; bottom: 408.52px; left: 73.9965px; width: 11.327px; height: 12.48px; }
+.ic-arrow12 { position: absolute; bottom: 271.23px; left: 47.9965px; width: 12.067px; height: 35.765px; }
+.ic-arrow10 img { position: absolute; left: -2.2px; top: -2.2px; } /* SVG à sa taille d'origine, débord Figma */
+/* flèche = lien PDF : zone de toucher 44 × 44 invisible autour, retour au toucher = la flèche descend puis remonte */
+.ic-arrow10 { display: block; -webkit-tap-highlight-color: transparent; }
+.ic-arrow10::before { content: ""; position: absolute; left: calc(50% - 22px); top: calc(50% - 22px); width: 44px; height: 44px; }
+.ic-arrow10.is-tap img { animation: ic-tap 0.32s ease-out; }
+@keyframes ic-tap { 35% { transform: translateY(4px); } 100% { transform: translateY(0); } }
+.ic-arrow11 img { position: absolute; left: -2.25px; top: -2.25px; }
+.ic-arrow12 img { position: absolute; left: -3.25px; top: -3.25px; }
+.ic-tarifs, .ic-l1, .ic-l3, .ic-defr, .ic-horaires { transform: translateX(-50%); white-space: nowrap; }
+.ic-tarifs { top: 344px; left: 62.5px; font-size: 12px; }
+.ic-l1 { top: 373px; left: 211px; }
+.ic-l2 { bottom: 482px; left: 85px; width: 179px; display: flex; flex-direction: column; gap: 7px; }
+.ic-l3 { top: 500px; left: 190.5px; }
+.ic-l4 { bottom: 414px; left: 85px; width: 179px; }
+.ic-defr { top: 557px; left: 207.5px; font-size: 10px; }
+.ic-stage-t, .ic-cours-t { left: 40px; width: 330px; font-size: 12px; }
+.ic-stage-t { top: 591px; }
+.ic-l5 { bottom: 277px; left: 55px; width: 201px; display: flex; flex-direction: column; gap: 10px; }
+.ic-horaires { top: 694px; left: 176.5px; font-size: 10px; }
+.ic-cours-t { top: 732px; }
+.ic-l6 { bottom: 106px; left: 55px; width: 378px; height: 85px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; font-size: 10px; }
+.ic-l6 .ic-full { width: 100%; }
+.ic-l6 .ic-nowrap { white-space: nowrap; }
+.ic-l6 .ic-346 { width: 346px; }
+/* lignes d'une seule ligne dans Figma : jamais de retour à la ligne */
+.ic-contact-txt p, .ic-l2, .ic-l4, .ic-l5, .ic-l6 .ic-full, .ic-cours-t { white-space: nowrap; }
+
+/* ---------- Pop-up menu (Figma 301:665) : écran plein par-dessus la page ---------- */
+.popup { position: fixed; inset: 0; z-index: 10; background: var(--bg); }
+.popup[hidden] { display: none; }
+.popup-col { position: relative; width: 430px; height: 100%; margin: 0 auto; }
+.popup-menu { position: absolute; left: 36px; top: 152px; width: 306px; display: flex; flex-direction: column; gap: 54px; list-style: none; font-size: 16px; }
+.popup-menu a, .popup-menu button { display: block; font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; width: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.popup .footer { top: calc(100% - 32px); } /* bottom 32px du frame, comme sur les pages */
+.header .picto[role="button"] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Compte (Figma 301:734, 430 × 961, s'agrandit avec les enfants) ---------- */
+.compte { height: auto; min-height: 961px; }
+.compte .footer { top: calc(100% - 32px); } /* bottom 32px du frame, reste en bas quand la page grandit */
+/* avatar : rond 68.026 × 70.92 à 180.987 / 122.05, SVG à sa taille d'origine (77 × 80) avec le débord Figma */
+.avatar { left: 176.484px; top: 117.554px; width: 77px; height: 80px; z-index: 1; } /* au-dessus du formulaire (son padding couvre le haut de page) */
+.avatar-ring { position: absolute; left: 0; top: 0; }
+.avatar [hidden] { display: none; } /* img { display: block } global passerait devant hidden */
+.avatar-photo { position: absolute; left: 0; top: 0; width: 77px; height: 80px; object-fit: cover; clip-path: url(#clip-avatar); }
+.avatar-picto { position: absolute; left: 26.016px; top: 17.446px; width: 24px; height: 42px; overflow: hidden; } /* instance 301:751 */
+.avatar-picto img { position: absolute; inset: 0 0 -0.01% 0; width: 100%; height: 100%; }
+.avatar-add, .acct-add, .acct-save { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.avatar-add { position: absolute; left: 49.016px; top: 44.946px; width: 28px; height: 29px; } /* Group 22 : 19 × 20 à 230 / 167 */
+.avatar-add::before, .acct-add::before { content: ""; position: absolute; left: calc(50% - 22px); top: calc(50% - 22px); width: 44px; height: 44px; } /* zone de toucher */
+.avatar-add img, .acct-add img { position: absolute; left: 0; top: 0; }
+/* champs : colonne des « : » à x 123 (gap 22), cadres à x 160 (39.358 + gap 3), libellés alignés à droite contre les « : » */
+.acct { position: relative; padding: 235px 0 150px; font-size: 16px; }
+.acct-block { position: relative; }
+.acct-colons { position: absolute; left: 123px; top: 8px; width: 7px; display: flex; flex-direction: column; gap: 22px; }
+.acct-colons p { position: relative; }
+.acct-colons .lab { position: absolute; right: calc(100% + 0.25em); white-space: nowrap; }
+.acct-fields { position: relative; left: 160px; width: 223.787px; display: flex; flex-direction: column; gap: 3px; }
+.field { position: relative; display: block; width: 223.787px; height: 39.358px; }
+.field-frame { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.field-inner { position: relative; width: 222.578px; height: 31.878px; flex: none; rotate: 178.07deg; scale: 1 -1; transform: skewX(0.47deg); }
+.field-inner img { position: absolute; left: -2.693px; top: -3.255px; width: 227.452px; height: 38.397px; }
+.field input { position: absolute; left: 19px; top: 5px; width: 190px; height: 20px; padding: 0; border: 0; background: none; outline: none; font: inherit; font-size: 16px; line-height: normal; color: var(--ink); border-radius: 0; -webkit-appearance: none; appearance: none; }
+.field input::placeholder { color: var(--ink); opacity: 1; }
+/* « ... » de Figma : décalages de chaque ligne du haut */
+.acct-main .field:nth-child(2) input { top: 4px; }
+.acct-main .field:nth-child(3) input, .acct-main .field:nth-child(4) input { left: 20px; top: 9px; }
+.acct-main .field:nth-child(5) input { left: 20px; top: 4px; }
+/* texte tapé : centré entre les traits du cadre (les « ... » vides restent à leur place Figma) */
+.acct .field input:focus, .acct .field input:not(:placeholder-shown) { top: 11px; }
+.acct-kid { padding-top: 30px; }
+.acct-kid-head { display: flex; align-items: center; gap: 12px; height: 20px; margin: 0 0 12px 160px; } /* le – déborde en hauteur sans décaler les champs */
+.acct-del { position: relative; flex: none; width: 25.765px; height: 27.158px; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; } /* même taille que le + */
+.acct-del::before { content: ""; position: absolute; left: calc(50% - 22px); top: calc(50% - 22px); width: 44px; height: 44px; } /* zone de toucher */
+.acct-del img { position: absolute; left: -4.5px; top: -4.5px; }
+.acct-add { position: relative; display: block; margin: 10.21px 0 0 259px; width: 25.765px; height: 27.158px; } /* Group 21 : 10.21 px sous le dernier cadre */
+.acct-add img { left: -4.5px; top: -4.5px; }
+.acct-save { display: block; margin: 61.842px 0 0 161px; width: 109px; text-align: left; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
+
+/* ---------- Flèche retour (Compte, Paramètres) : en haut à gauche, rouvre le pop-up ---------- */
+.back { position: absolute; z-index: 2; left: calc(50% - 191.2px); top: 47.8px; width: 24.4px; height: 18.4px; -webkit-tap-highlight-color: transparent; } /* en haut à gauche : 23.8 px du bord, comme la marge droite d’avant ; même hauteur (centre 57) */
+.back::before { content: ""; position: absolute; left: calc(50% - 22px); top: calc(50% - 22px); width: 44px; height: 44px; } /* zone de toucher */
+.back img { position: absolute; left: 0; top: 0; }
+
+/* ---------- Paramètres (Figma 301:857, 430 × 961) ---------- */
+.prm { height: 961px; font-size: 16px; }
+.prm .footer { top: 929px; }
+.prm-title { left: 45px; top: 170px; width: 122px; }
+.prm-rows { top: 210px; left: 0; width: 430px; display: flex; flex-direction: column; gap: 22px; }
+.prm-notif { top: 350px; }
+.prm-row { position: relative; }
+.prm-label { margin-left: 130px; width: 122px; }
+.prm-notif .prm-label { margin-left: 45px; }
+.prm-opt { position: absolute; top: 0; font: inherit; color: inherit; background: none; border: 0; padding: 0; line-height: normal; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.prm-on { left: 330px; width: 22px; }
+.prm-off { left: 370px; width: 28px; }
+.prm-opt::before { content: ""; position: absolute; left: -9px; right: -9px; top: -12px; bottom: -12px; } /* zone de toucher ≥ 44 px de haut */
+/* rond dessiné (Ellipse 12 à 15) : 30.01 × 28.93 à x 325, 3.96 px au-dessus du texte ; glisse sur l'option choisie */
+.prm-ring { position: absolute; left: 320.5px; top: -8.45px; pointer-events: none; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+.prm-note { margin: 8px 30px 0 45px; font-size: 10px; }
+.prm-note[hidden] { display: none; }
+
+/* ---------- Shots ---------- */
+.shots-title {
+  top: 11.37%; bottom: 86.64%;
+  left: calc(50% + 0.5px); transform: translateX(-50%);
+  width: 153px; font-size: 16px; text-align: center;
+}
+.gallery {
+  position: absolute; left: 62px; top: 170px;
+  width: 313px; height: 832px;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+  padding-bottom: 24px;
+  overflow-x: hidden; overflow-y: auto;
+}
+.photo { position: relative; width: 307px; height: 459px; flex-shrink: 0; }
+.photo .image {
+  position: absolute; inset: 0; overflow: hidden;
+  border-radius: 30px 90px 50px 80px;
+}
+.photo .image img { position: absolute; }
+.photo .image img.cover { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo .cadre {
+  position: absolute; left: 50%; top: 50%;
+  width: 459px; height: 307px;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* ---------- Discussion ---------- */
+.disc-title {
+  top: calc(50% - 400.5px); width: 150px;
+  font-size: 16px; text-align: center;
+}
+.thread {
+  top: 220px; left: calc(50% + 3px); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: flex-end; gap: 26px;
+}
+.msg-r { position: relative; width: 298px; height: 86px; flex-shrink: 0; }
+.msg-c { position: relative; width: 295px; height: 118px; flex-shrink: 0; }
+.letter { position: absolute; font-size: 32px; }
+.msg-r .letter { inset: 26.74% 88.59% 26.74% 5.03%; }
+.msg-c .letter { inset: 24.58% 5.08% 41.53% 88.81%; }
+.ellipse { position: absolute; }
+.ellipse img { position: absolute; }
+.msg-r .ellipse { inset: 19.77% 83.89% 17.44% 0; }
+.msg-r .ellipse img { inset: -8.33% -9.38%; width: 118.76%; height: 116.66%; }
+.msg-c .ellipse { inset: 20.34% 0 34.75% 83.73%; }
+.msg-c .ellipse img { inset: -8.49% -9.38%; width: 118.76%; height: 116.98%; }
+.msg-c .ellipse.e2 img { inset: -11.32% -12.5%; width: 125%; height: 122.64%; }
+.msg-txt { position: absolute; width: 206px; font-size: 16px; }
+.msg-r .msg-txt { left: calc(50% - 72px); }
+.msg-c .msg-txt { left: calc(50% - 125.5px); top: calc(50% - 23px); height: 41px; }
+.trait { position: absolute; }
+.trait img { position: absolute; }
+.msg-r .trait { left: 55.57px; top: 24.75px; width: 12.859px; height: 38.578px; }
+.msg-r .trait img { inset: -3.46% -16.03% -3.19% -14.23%; width: 130.26%; height: 106.65%; }
+.msg-c .trait { left: 231.48px; top: 35.2px; width: 7.677px; height: 39.662px; }
+.msg-c .trait img { inset: -6.28% -27.47% -3.73% -35.89%; width: 163.36%; height: 110.01%; }
+
+.image6 { left: 58px; top: 860px; width: 52px; height: 60px; }
+.image6 img { width: 100%; height: 100%; object-fit: cover; }
+
+.bar {
+  top: 915px; left: calc(50% + 0.5px); transform: translateX(-50%);
+  width: 371px; height: 78px;
+}
+.bar .placeholder { position: absolute; inset: 39.74% 54.72% 35.9% 10.78%; font-size: 16px; }
+.bar .bar-svg { position: absolute; inset: -3.37% -0.66% -2.95% -0.7%; width: 101.36%; height: 106.32%; }
+.bar .field {
+  position: absolute; inset: 26.02% 32.64% 19.53% 7.01%;
+  display: flex; align-items: center; justify-content: center;
+}
+.bar .field-inner {
+  position: relative; flex: none; width: 222.56px; height: 35.02px;
+  transform: rotate(-1.93deg) scaleX(-1) skewX(-0.47deg);
+}
+.bar .field-inner img { position: absolute; inset: -9.07% -0.94% -9.35% -1.17%; width: 102.11%; height: 118.42%; }
+.bar .micro { position: absolute; left: 272px; top: 22px; width: 25px; height: 33px; }
+.bar .galerie { position: absolute; left: 319px; top: 25px; width: 31px; height: 28px; }
+.bar .galerie img { position: absolute; inset: -9.08% -8.17% -10.46% -7.53%; width: 115.7%; height: 119.54%; }
+
+/* ---------- Apparitions (motion.js) ---------- */
+[data-reveal], .home-photo { opacity: 0; } /* caché dès le premier affichage */
+@media (prefers-reduced-motion: reduce) { [data-reveal], .home-photo { opacity: 1; } }
+
+/* ---------- Images coupées à la forme intérieure des cadres (clipPath inline dans index.html) ---------- */
+.clip-defs { position: absolute; }
+.home-photo { clip-path: url(#clip-shots); }
+.info .image5 { clip-path: url(#clip-info); }
+.photo .image { clip-path: url(#clip-photo); }
+
+/* ---------- Discussion : barre de message fixée en bas (avec skateur et footer) ---------- */
+.chat {
+  --dock-h: calc(195px + env(safe-area-inset-bottom)); /* skateur (y 860) → bas de la maquette (1055) + zone iPhone */
+  --thread-end: 860px; /* bas du fil + 42px (mis à jour par chat.js quand un message s’ajoute) */
+  --kb: 0px; /* hauteur du clavier (chat.js, visualViewport) */
+  height: max(100dvh, calc(var(--thread-end) + var(--dock-h) + var(--kb))); /* le bas du fil garde un espace égal à la zone fixe (+ clavier) */
+}
+.dock {
+  position: fixed; bottom: var(--kb); left: 50%; transform: translateX(-50%); z-index: 1;
+  width: 430px; height: var(--dock-h);
+  background: var(--bg);
+}
+.dock .image6 { top: 0; }
+.dock .bar { top: 55px; }
+.dock .footer { top: 163px; }
+.chat.kb-open { --dock-h: 195px; } /* clavier ouvert : il recouvre déjà la zone de la barre d’accueil iPhone */
+
+/* ---------- Discussion : barre de message fonctionnelle (chat.js) ---------- */
+.bar .bar-svg, .bar .field { pointer-events: none; } /* le dessin ne bloque pas les appuis */
+.bar input.placeholder {
+  right: calc(32.64% + 10px); /* même début et même hauteur que le texte d’origine, s’étend jusqu’au bout du cadre dessiné */
+  border: 0; padding: 0; margin: 0; background: transparent; outline: none; border-radius: 0;
+  font: inherit; font-size: 16px; line-height: normal; color: var(--ink);
+  -webkit-appearance: none; appearance: none;
+}
+.bar input.placeholder::placeholder { color: var(--ink); opacity: 1; }
+.bar button { padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bar .micro img { display: block; width: 100%; height: 100%; }
+.bar .micro.is-rec { animation: rec-pulse 1s ease-in-out infinite; }
+@keyframes rec-pulse { 50% { transform: scale(1.18) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .bar .micro.is-rec { animation: none; opacity: 0.5; } }
+
+.chat-toast {
+  position: absolute; left: 124px; right: 24px; top: 12px;
+  font-size: 12px; text-align: right;
+  opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.chat-toast.is-on, .acct-toast.is-on { opacity: 1; pointer-events: auto; }
+.chat-toast a, .acct-toast a { text-decoration: underline; text-underline-offset: 0.2em; }
+.acct-toast { z-index: 1; left: 0; right: 0; top: 204px; font-size: 12px; text-align: center; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+/* réglage sur OFF dans les paramètres : bouton grisé (il reste touchable pour afficher le message) */
+.is-off { opacity: 0.35; }
+
+/* Bulles envoyées depuis l’appareil : même dessin que les bulles de C, hauteur selon le contenu, centrées comme les autres */
+.msg-c.mine { height: auto; min-height: 118px; display: flex; align-items: center; padding-bottom: 5px; }
+.mine .letter { top: calc(50% - 30px); bottom: auto; height: 40px; }
+.mine .ellipse { top: calc(50% - 35px); bottom: auto; height: 53px; }
+.mine .trait { top: calc(50% - 23.8px); }
+.mine .msg-body { position: relative; margin: 36px 0 36px 22px; width: 206px; font-size: 16px; overflow-wrap: anywhere; }
+.mine .msg-body.photo-body { margin: 12px 0 12px 22px; width: 185.737px; height: 176.115px; }
+.photo-body img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo-body .shot { object-fit: cover; clip-path: url(#clip-chat-photo); }
+.voice { display: flex; align-items: center; gap: 12px; min-height: 41px; }
+.voice button { flex: none; width: 34px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; }
+.voice svg { display: block; width: 100%; height: 100%; }

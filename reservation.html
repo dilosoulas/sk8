@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=430">
+  <meta name="format-detection" content="telephone=no, email=no">
+  <title>Infos cours — SK8TE OR DIE</title>
+  <script>try{localStorage.getItem('sk8-theme')==='night'&&document.documentElement.classList.add('night')}catch(e){}</script>
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<!-- Frame Figma « Infos cours » (294:194), 430 × 961 -->
+<main class="page infos">
+  <p class="abs center-x ic-hook" data-reveal>CHoisis ta formules et envoies moi un message pour reservÉ une sÉance !</p>
+
+  <div class="abs ic-contact" data-reveal>
+    <div class="ic-contact-txt">
+      <p class="tc"><a href="mailto:ronan-sk8@hotmail.com"><span class="u">Mail</span> : ronan-sk8@hotmail.com </a></p>
+      <p><a href="tel:+33660483196"><span class="u">Tel</span> : 06 60 48 31 96</a></p>
+      <p class="tc"><span class="u">FB et insta</span> : Heel skate school</p>
+    </div>
+    <a class="ic-arrow10" href="ressources/tarifs-et-infos.pdf" download="Tarifs et infos - Heel Skate School.pdf" aria-label="Télécharger les tarifs et infos (PDF)"><img src="ressources/svg/fleche-contact.svg" alt=""></a>
+  </div>
+
+  <p class="abs u ic-tarifs" data-reveal>Tarifs : </p>
+  <ul class="abs tc ic-l1" data-reveal><li>Cours pour particulier &amp; collectif pour 1h 30 d'encadrement : </li></ul>
+  <div class="abs ic-l2" data-reveal>
+    <ul><li>Particulier -1 Personne : 40e</li></ul>
+    <ul class="tc"><li>2 Personnes : 60e (30e / personne)</li></ul>
+    <ul class="tc"><li>3 personnes 75e : (25e / personne)</li></ul>
+    <ul class="tc"><li>4 personnes ou + : (20e/personne)</li></ul>
+  </div>
+  <ul class="abs tc ic-l3" data-reveal><li>Association / Entreprise / Comité d'entreprise / Mairie</li></ul>
+  <div class="abs ic-l4" data-reveal><ul><li>1- 10 Personnes 60e/h</li></ul></div>
+  <div class="abs ic-arrow11" data-reveal><img src="ressources/svg/fleche-tarif.svg" alt=""></div>
+  <p class="abs tc ic-defr" data-reveal>(Défraiement : Au delà de 15 km de trajet aller : 0.548 euros / km)</p>
+
+  <p class="abs u ic-stage-t" data-reveal>Formules de stage pendant petites vacances destinés aux particuliers :</p>
+  <div class="abs ic-l5" data-reveal>
+    <ul><li>Stage 1 jour (2x2h) : 60e / personne</li></ul>
+    <ul class="tc"><li>Stage 2 jours (4x2h) : 100e / personne</li></ul>
+  </div>
+  <div class="abs ic-arrow12" data-reveal><img src="ressources/svg/accolade-stage.svg" alt=""></div>
+  <p class="abs tc ic-horaires" data-reveal>(10h / 12h – 14h/16h pour 6 personnes max par stage)</p>
+
+  <p class="abs u ic-cours-t" data-reveal>Formules de cours particulier &amp; collectif :</p>
+  <div class="abs ic-l6" data-reveal>
+    <ul class="ic-full"><li>Formule « AutoBones » (5 x 1h30 d'encadrement) : 125e</li></ul>
+    <div class="ic-nowrap">
+      <ul><li>Formule « Comme sur des roulettes » (10 x 1h30 d'encadrement): 200e</li></ul>
+      <p>Un cours parents/enfants offert pour la formule 10 cours.</p>
+    </div>
+    <ul class="ic-346"><li>Formules « All Week » (1 cours / semaine sur 4 semaines consécutives) : 80e</li></ul>
+  </div>
+
+  <p class="footer">@studiopipo</p>
+
+  <header class="header">
+    <a class="logo" href="index.html"><img src="ressources/final2.png" alt="SK8TE OR DIE"></a>
+    <div class="picto"><img src="ressources/svg/picto.svg" alt=""></div>
+  </header>
+</main>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="motion.js?v=2"></script>
+<script src="menu.js?v=2"></script>
+<script>
+  // flèche PDF : petit coup vers le bas au toucher (classe relancée à chaque appui)
+  const dl = document.querySelector('.ic-arrow10')
+  dl.addEventListener('pointerdown', () => { dl.classList.remove('is-tap'); void dl.offsetWidth; dl.classList.add('is-tap') })
+  dl.addEventListener('animationend', () => dl.classList.remove('is-tap'))
+</script>
+</body>
+</html>

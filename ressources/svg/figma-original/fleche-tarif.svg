@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15.8274" height="16.9788" viewBox="0 0 15.8274 16.9788" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 11">
+<g id="Vector 16" filter="url(#filter0_g_0_12)">
+<path d="M13.5774 2.25C11.6209 2.25 7.24259 2.35344 6.3588 2.74855C5.72385 3.90791 5.48085 6.1744 5.53848 7.76334C5.59468 8.54254 5.7056 9.26665 5.81987 10.0832" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+<g id="Vector 17" filter="url(#filter1_g_0_12)">
+<path d="M2.25 10.0832C2.25 10.0993 2.2523 10.3472 2.31842 10.8277C2.51937 12.2878 5.5545 13.8037 6.80746 14.5699C7.0128 14.6954 7.2251 14.7982 7.34758 14.6722C8.16207 13.8337 8.02405 12.3121 9.06491 10.8682C9.31126 10.5724 9.47534 10.3876 9.62207 10.1978C9.7688 10.0079 9.89323 9.81855 10.1999 9.48413" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_g_0_12" x="3.28028" y="0" width="12.5471" height="12.3333" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.21276596188545227 0.14084507524967194" numOctaves="3" seed="3952" />
+<feDisplacementMap in="shape" scale="3" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_12">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<filter id="filter1_g_0_12" x="0" y="7.23413" width="12.4499" height="9.74465" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.21276596188545227 0.14084507524967194" numOctaves="3" seed="3952" />
+<feDisplacementMap in="shape" scale="3" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_12">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>
