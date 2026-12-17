@@ -6,7 +6,7 @@
   <title>SK8TE OR DIE</title>
   <script>try{localStorage.getItem('sk8-theme')==='night'&&document.documentElement.classList.add('night')}catch(e){}</script>
   <link rel="stylesheet" href="vendor/lenis.css">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <!-- Contours intérieurs des cadres dessinés (ressources/svg), pour couper les images à leur forme -->
@@ -51,6 +51,8 @@
     </a>
   </div>
 
+  <!-- rendez-vous : un appui recentre la carte sur le skatepark de Rezé et affiche son adresse (map.js) -->
+  <button type="button" class="abs rdv" data-park="reze" data-reveal aria-label="Rendez-vous à 10 h au skatepark de Rezé le 19/12 : voir sur la carte"><img src="ressources/svg/picto-localisation.svg" alt=""><span>Rdv 10h skatepark de RezÉ le 19/12</span></button>
   <div class="abs map" data-reveal>
     <div class="rect2">
       <div class="map-clip">
@@ -58,7 +60,7 @@
         <img class="map-img" draggable="false" src="ressources/Illustration_sans_titre.png" alt="">
         <div class="tag" style="left:390px;top:-73px" data-addr="9 AllÉe des Vinaigriers, 44300 Nantes"></div>
         <div class="tag-txt" style="left:435.5px;top:-68px"><p>Skatepark</p><p>le hangar</p></div>
-        <div class="tag" style="left:3px;top:315px" data-addr="Rue du ChÂteau de RezÉ, 44400 RezÉ"></div>
+        <div class="tag" data-park="reze" style="left:3px;top:315px" data-addr="Rue du ChÂteau de RezÉ, 44400 RezÉ"></div>
         <div class="tag-txt" style="left:48.5px;top:320px"><p>SKATEPARK</p><p>REZÉ</p></div>
         <div class="tag" style="left:144px;top:104px" data-addr="23 boulevard Gaston-Doumergue, 44200 Nantes"></div>
         <div class="tag-txt" style="left:189.5px;top:109px"><p>SKATEPARK</p><p>Vincent GÂCHE</p></div>
@@ -81,9 +83,9 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="motion.js?v=16"></script>
-<script src="menu.js?v=16"></script>
-<script src="map.js?v=16"></script>
-<script src="avatar.js?v=16"></script>
+<script src="motion.js?v=17"></script>
+<script src="menu.js?v=17"></script>
+<script src="map.js?v=17"></script>
+<script src="avatar.js?v=17"></script>
 </body>
 </html>

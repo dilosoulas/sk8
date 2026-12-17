@@ -152,7 +152,7 @@ img { display: block; max-width: none; }
 
 /* Carte */
 .map {
-  top: 721px; left: calc(50% + 0.5px); transform: translateX(-50%);
+  top: 753px; left: calc(50% + 0.5px); transform: translateX(-50%); /* 721 + 32 px pour la ligne de rendez-vous */
   width: 395px; height: 267px; overflow: hidden; border-radius: 20px;
 }
 .map .rect2 { position: absolute; left: -0.5px; top: 0; width: 396px; height: 265px; overflow: hidden; }
@@ -174,11 +174,14 @@ img { display: block; max-width: none; }
 }
 .map .tag-txt { transform: translateX(-50%) scale(var(--k)); transform-origin: 50% 14px; } /* 14px = centre de l'étiquette */
 .map .tag-txt.is-active { text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; } /* étiquette choisie */
+/* ligne de rendez-vous : 24 px sous la grille (690), 24 px au-dessus du trait de la carte ; alignée sur le bord gauche du cadre ; zone tactile 44 px */
+.rdv { top: 702px; left: 21px; display: flex; align-items: center; gap: 8px; padding: 12px 0; font: inherit; font-size: 16px; color: var(--ink); background: none; border: 0; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+.rdv img { width: 15px; height: 20px; }
 /* adresse du skatepark touché : texte sous le cadre de la carte (bas du cadre à 988), centré sur sa largeur */
-.home { height: 1084px; } /* place pour l'adresse + « → Y ALLER » : le footer n'est jamais recouvert */
+.home { height: 1116px; } /* +32 px : ligne de rendez-vous au-dessus de la carte */ /* place pour l'adresse + « → Y ALLER » : le footer n'est jamais recouvert */
 .home .footer { top: calc(100% - 32px); }
 .map-addr {
-  top: 987px; left: calc(50% + 0.5px); width: 395px; min-height: 44px; padding: 9px 24px; /* zone tactile ≥ 44 px, texte à la même place qu'avant */
+  top: 1019px; left: calc(50% + 0.5px); width: 395px; min-height: 44px; padding: 9px 24px; /* zone tactile ≥ 44 px, texte à la même place qu'avant */
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   font-size: 12px; text-align: center; color: var(--ink);
   opacity: 0; transform: translate(-50%, 10px); pointer-events: none;

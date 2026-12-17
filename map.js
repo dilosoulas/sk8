@@ -167,3 +167,25 @@ function select(tag) {
 // au toucher, l'adresse s'enfonce légèrement
 addr.addEventListener('pointerdown', () => addr.classList.add('is-press'))
 ;['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => addr.addEventListener(t, () => addr.classList.remove('is-press')))
+
+// Recentrer la carte en douceur sur une étiquette (au zoom actuel, dans les limites) puis afficher son adresse.
+// Utilisé par la ligne de rendez-vous au-dessus de la carte (data-park).
+function focusTag(tag) {
+  cancelAnimationFrame(raf)
+  vx = vy = 0
+  const px = tag.offsetLeft + tag.offsetWidth / 2, py = tag.offsetTop + tag.offsetHeight / 2
+  const x0 = x, y0 = y, x1 = (F.l + F.r) / 2 - PX - s * px, y1 = (F.t + F.b) / 2 - PY - s * py
+  const t0 = performance.now(), D = 700
+  pan.style.willChange = 'transform'
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3) // ease-out
+    move(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e) // move() garde la carte dans ses limites
+    if (k < 1) raf = requestAnimationFrame(step)
+    else pan.style.willChange = ''
+  }
+  raf = requestAnimationFrame(step)
+  select(tag)
+}
+document.querySelectorAll('button[data-park]').forEach((btn) => btn.addEventListener('click', () => {
+  focusTag(map.querySelector(`.tag[data-park="${btn.dataset.park}"]`))
+}))
