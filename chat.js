@@ -82,6 +82,7 @@ input.addEventListener('keydown', (e) => {
   b.textContent = text
   addBubble(b)
   input.value = ''
+  input.focus({ preventScroll: true }) // le clavier reste ouvert pour enchaîner, comme WhatsApp
 })
 
 // Clavier : la zone fixe remonte juste au-dessus (visualViewport, iOS et Android)
