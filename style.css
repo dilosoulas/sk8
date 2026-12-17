@@ -304,16 +304,18 @@ img { display: block; max-width: none; }
 
 /* ---------- Shots ---------- */
 .shots-title {
-  top: 11.37%; bottom: 86.64%;
+  top: 119.95px; height: 21px; /* 11.37 % / 86.64 % de l'ancienne page de 1055 px */
   left: calc(50% + 0.5px); transform: translateX(-50%);
   width: 153px; font-size: 16px; text-align: center;
 }
+/* un seul défilement : les photos s'enchaînent dans le flux de la page, qui grandit avec elles */
+.shots { height: auto; padding-bottom: 53px; } /* bas de la galerie → bas de page, comme la maquette (1002 → 1055) */
+.shots .footer { top: calc(100% - 32px); }
 .gallery {
-  position: absolute; left: 62px; top: 170px;
-  width: 313px; height: 832px;
+  position: relative; margin: 170px 0 0 62px;
+  width: 313px;
   display: flex; flex-direction: column; align-items: center; gap: 24px;
   padding-bottom: 24px;
-  overflow-x: hidden; overflow-y: auto;
 }
 .photo { position: relative; width: 307px; height: 459px; flex-shrink: 0; }
 .photo .image {
