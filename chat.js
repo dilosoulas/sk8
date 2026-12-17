@@ -35,36 +35,15 @@ function say(text, html = false) {
   toastTimer = setTimeout(() => toast.classList.remove('is-on'), 4000)
 }
 
-// Photo de profil enregistrée par la page Compte (même clé), lue à l'affichage, jamais recopiée
-function profilePhoto() {
-  try { return JSON.parse(localStorage.getItem('sk8-compte'))?.photo || '' } catch { return '' }
-}
-function applyAvatar(el, src) {
-  let img = el.querySelector('.avatar-c')
-  el.classList.toggle('has-photo', !!src)
-  if (!src) return img?.remove()
-  if (!img) {
-    img = Object.assign(document.createElement('img'), { className: 'avatar-c', alt: '' })
-    el.querySelector('.ellipse').prepend(img) // sous le trait du rond
-  }
-  if (img.src !== src) img.src = src
-}
-// à l'ouverture et au retour sur la Discussion après un passage par Compte (bouton retour, cache de Safari) ou autre onglet : on relit la photo
-// ronds de droite = C = moi : ceux du fil d'origine comme les messages envoyés
-const refreshAvatars = () => { const src = profilePhoto(); thread.querySelectorAll('.msg-c').forEach((el) => applyAvatar(el, src)) }
-addEventListener('pageshow', refreshAvatars)
-addEventListener('storage', (e) => e.key === 'sk8-compte' && refreshAvatars())
-document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && refreshAvatars())
-
 // Bulle à droite, même dessin que celles de C, avec l'effet d'apparition du site
 function addBubble(body) {
   const el = document.createElement('div')
   el.className = 'msg-c mine'
   el.innerHTML = `<p class="letter">C</p>
-    <div class="ellipse"><img src="ressources/svg/ellipse-c.svg" alt=""></div>
+    <div class="ellipse" data-avatar><img src="ressources/svg/ellipse-c.svg" alt=""></div>
     <div class="trait"><img src="ressources/svg/trait-c.svg" alt=""></div>`
   el.prepend(body)
-  applyAvatar(el, profilePhoto())
+  sk8Avatar.apply(el.querySelector('.ellipse'), sk8Avatar.photo()) // photo de profil (avatar.js)
   thread.append(el)
   fitPage()
   if (typeof reveal === 'function' && !reduced) { gsap.set(el, P.from); reveal(el, 0) }
