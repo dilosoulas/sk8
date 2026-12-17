@@ -188,6 +188,11 @@ img { display: block; max-width: none; }
 /* ---------- Infos cours (Figma 294:194, 430 × 961) ---------- */
 .infos { height: 961px; }
 .infos .footer { top: 929px; } /* bottom 32px du frame */
+/* bulle vers la Discussion : centrée entre le dernier bloc (bas à 855) et le footer (929), zone de toucher 44 × 44 ; la page n'a pas besoin de grandir */
+.ic-disc { top: 878px; left: calc(50% - 15px); width: 30px; height: 28px; display: block; -webkit-tap-highlight-color: transparent; }
+.ic-disc img { position: absolute; left: 0; top: 0; }
+.ic-disc::before { content: ""; position: absolute; left: calc(50% - 22px); top: calc(50% - 22px); width: 44px; height: 44px; }
+.ic-disc.is-tap img { animation: ic-tap 0.32s ease-out; }
 .infos .tc { text-align: center; }
 .infos .u { text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
 .infos ul { list-style: none; font-size: 10px; }

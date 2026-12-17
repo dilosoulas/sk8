@@ -75,7 +75,22 @@ function onViewport() {
   chat.style.setProperty('--kb', `${kb}px`)
   chat.classList.toggle('kb-open', kb > 0)
   if (kb > 0 && !was) requestAnimationFrame(() => scrollToEnd(true)) // on voit ce qu'on écrit et les derniers messages
+  if (!kb && was) window.lenis?.resize() // clavier fermé : la page raccourcit, Lenis reprend la bonne hauteur sans sauter
 }
+
+// Remonter le fil au doigt (glisser de plus de 10 px vers le bas de l'écran) ferme le clavier, comme Messages ou WhatsApp.
+// Un simple appui, ou un geste qui part de la barre (champ, micro, photo), ne le ferme pas. Le texte tapé reste.
+let swipe = null
+// un simple appui hors de la barre ne retire pas le focus (le navigateur le ferait au toucher) : le clavier reste
+addEventListener('mousedown', (e) => document.activeElement === input && !e.target.closest('.dock') && e.preventDefault())
+addEventListener('touchstart', (e) => {
+  swipe = document.activeElement === input && !e.target.closest('.dock') ? e.touches[0].clientY : null
+}, { passive: true })
+addEventListener('touchmove', (e) => {
+  if (swipe === null || e.touches[0].clientY - swipe <= 10) return
+  swipe = null
+  input.blur()
+}, { passive: true })
 if (vv) { vv.addEventListener('resize', onViewport); vv.addEventListener('scroll', onViewport); input.addEventListener('blur', onViewport) }
 
 // 2. Vocal ---------------------------------------------------------------
