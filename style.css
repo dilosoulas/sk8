@@ -248,7 +248,7 @@ img { display: block; max-width: none; }
 .ic-contact-txt p, .ic-l2, .ic-l4, .ic-l5, .ic-l6 .ic-full, .ic-cours-t { white-space: nowrap; }
 
 /* ---------- Pop-up menu (Figma 301:665) : écran plein par-dessus la page ---------- */
-.popup { position: fixed; inset: 0; z-index: 10; background: var(--bg); }
+.popup { position: fixed; inset: 0; z-index: 10; background: var(--bg); touch-action: none; overscroll-behavior: contain; } /* au doigt (scroll natif), la page derrière ne bouge pas */
 .popup[hidden] { display: none; }
 .popup-col { position: relative; width: 430px; height: 100%; margin: 0 auto; }
 .popup-menu { position: absolute; left: 36px; top: 152px; width: 306px; display: flex; flex-direction: column; gap: 54px; list-style: none; font-size: 16px; }

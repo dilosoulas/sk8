@@ -13,8 +13,9 @@ const P = {
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// Scroll fluide (Lenis, même réglage que Typocard + syncTouch pour le mobile)
-const LENIS = { lerp: 0.1, wheelMultiplier: 1, smoothWheel: true, syncTouch: true, autoRaf: false }
+// Scroll fluide à la molette et au trackpad (Lenis, même réglage que Typocard).
+// Au doigt, scroll natif d'iOS / Android : syncTouch causait des blocages (Discussion, Shots).
+const LENIS = { lerp: 0.1, wheelMultiplier: 1, smoothWheel: true, syncTouch: false, autoRaf: false }
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 // <body data-start="end"> (Discussion) : la page s’ouvre en bas, sur le dernier message
 const startAtEnd = document.body.dataset.start === "end"
