@@ -196,11 +196,10 @@ img { display: block; max-width: none; }
 /* Les blocs ancrés en bas dans Figma (frame de 961 px) sont mesurés depuis le haut : la page peut grandir sans les déplacer */
 .infos { height: 1025px; } /* 961 + 64 px pour l'appel vers la Discussion */
 .infos .footer { top: calc(100% - 32px); } /* bottom 32px du frame */
-/* Appel vers la Discussion : texte, flèche et bulle = un seul lien, centré 42 px sous le dernier bloc (bas à 855) */
+/* Appel vers la Discussion : bulle puis texte = un seul lien, centré 42 px sous le dernier bloc (bas à 855) */
 .ic-cta-wrap { top: 897px; left: 0; width: 430px; display: flex; justify-content: center; }
-.ic-cta { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 12px; -webkit-tap-highlight-color: transparent; }
+.ic-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 12px; -webkit-tap-highlight-color: transparent; }
 .ic-cta-txt { font-size: 16px; text-decoration: underline; text-decoration-thickness: 0.11em; text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
-.ic-cta-arrow { width: 13.8px; height: 18.3px; } /* fleche-cta.svg (flèche du contact, sans le trait) à 75 % */
 .ic-cta-picto { width: 30px; height: 28px; transform-origin: 50% 85%; }
 .ic-cta.is-tap { animation: ic-tap 0.32s ease-out; }
 /* la bulle se balance un instant toutes les 4 s, une fois à l'écran (classe posée par reservation.html) */
