@@ -441,6 +441,9 @@ img { display: block; max-width: none; }
 .mine .letter { top: calc(50% - 30px); bottom: auto; height: 40px; }
 .mine .ellipse { top: calc(50% - 35px); bottom: auto; height: 53px; }
 .mine .trait { top: calc(50% - 23.8px); }
+/* photo de profil (page Compte) dans le rond de mes messages, à la place de la lettre ; le trait du rond reste au-dessus */
+.msg-c .ellipse img.avatar-c { left: -4.5px; top: -4.5px; width: 57px; height: 62px; object-fit: cover; clip-path: url(#clip-avatar-c); }
+.mine.has-photo .letter { visibility: hidden; }
 .mine .msg-body { position: relative; margin: 36px 0 36px 22px; width: 206px; font-size: 16px; overflow-wrap: anywhere; }
 .mine .msg-body.photo-body { margin: 12px 0 12px 22px; width: 185.737px; height: 176.115px; }
 .photo-body img { position: absolute; inset: 0; width: 100%; height: 100%; }
